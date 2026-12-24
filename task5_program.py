@@ -107,7 +107,7 @@ def class_statistics(ranked_students):
     highest = ranked_students[0]
 
     return class_average, highest, passed, failed
-
+print("== SAMPLE INPUT ==\nFirst No. of Students: (ex. 2)\nthen add students like this: \nsurname, firstname;grade1,grade2,grade3\n(Vlad, hugo;90,95,100)")
 N = int(input())
 
 students = []
@@ -120,3 +120,15 @@ for i in range(N):
 ranked_students = rank_students(students)
 
 class_average, highest, passed, failed = class_statistics(ranked_students)
+
+
+for student in ranked_students:
+    print(
+        f"{student['rank']}. {student['name']} | "
+        f"{student['average']:.2f} | {student['grade']}"
+    )
+
+print("---")
+print(f"Class average: {class_average:.2f}")
+print(f"Highest: {highest['name']} ({highest['average']:.2f})")
+print(f"Passed: {passed} Failed: {failed}")
