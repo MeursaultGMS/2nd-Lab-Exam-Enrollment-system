@@ -32,3 +32,32 @@
 # RULE: never put text inside input(). The tests type the answers for you and compare your printed lines.
 
 # TODO: write your program below
+def format_name(raw):
+    parts = raw.strip().split(",")
+
+    last_name = " ".join(parts[0].split()).title()
+    first_name = " ".join(parts[1].split()).title()
+
+    return last_name + ", " + first_name
+
+
+def parse_student(line):
+    name_part, scores_part = line.split(";")
+
+    name = format_name(name_part)
+    scores = [int(score.strip()) for score in scores_part.split(",")]
+
+    return {
+        "name": name,
+        "scores": scores
+    }
+
+
+N = int(input())
+
+students = []
+
+for i in range(N):
+    line = input()
+    student = parse_student(line)
+    students.append(student)
