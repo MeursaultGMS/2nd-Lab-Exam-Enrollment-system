@@ -72,3 +72,17 @@ while True:
         else:
             sections[section].append(name)
             print("Enrolled:", name, "in", section)
+    
+    elif action == "DROP":
+        if len(parts) < 3:
+            print("Missing details")
+            continue
+
+        section = parts[1].upper()
+        name = " ".join(parts[2:]).title()
+
+        if section in sections and name in sections[section]:
+            sections[section].remove(name)
+            print("Dropped:", name, "from", section)
+        else:
+            print("Not found:", name, "in", section)
