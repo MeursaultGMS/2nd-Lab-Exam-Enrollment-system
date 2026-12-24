@@ -90,6 +90,24 @@ def rank_students(students):
 
     return ranked
 
+def class_statistics(ranked_students):
+    total = 0
+    passed = 0
+    failed = 0
+
+    for student in ranked_students:
+        total += student["average"]
+
+        if student["average"] >= 60:
+            passed += 1
+        else:
+            failed += 1
+
+    class_average = round(total / len(ranked_students), 2)
+    highest = ranked_students[0]
+
+    return class_average, highest, passed, failed
+
 N = int(input())
 
 students = []
@@ -100,3 +118,5 @@ for i in range(N):
     students.append(student)
 
 ranked_students = rank_students(students)
+
+class_average, highest, passed, failed = class_statistics(ranked_students)
