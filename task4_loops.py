@@ -44,6 +44,7 @@
 sections = {}
 
 while True:
+    print("== MENU ==\n|_ENROLL_|\n|_DROP___|\n|_LIST___|\n|_COUNT__|\n|_QUIT___|\n++ TYPE COMMAND BELOW ++")
     command = input().strip()
 
     if command == "":
@@ -99,3 +100,14 @@ while True:
             print(f"{section} ({len(names)}/3): {', '.join(names)}")
         else:
             print(f"{section} (0/3): empty")
+    
+    elif action == "COUNT":
+        total = sum(len(names) for names in sections.values())
+        print("Total enrolled:", total)
+
+    elif action == "QUIT":
+        print("That's about it Cya...")
+        break
+
+    else:
+        print("Unknown command:", action)
