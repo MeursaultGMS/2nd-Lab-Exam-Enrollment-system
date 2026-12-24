@@ -86,3 +86,16 @@ while True:
             print("Dropped:", name, "from", section)
         else:
             print("Not found:", name, "in", section)
+
+    elif action == "LIST":
+        if len(parts) < 2:
+            print("Missing details")
+            continue
+
+        section = parts[1].upper()
+        names = sorted(sections.get(section, []))
+
+        if names:
+            print(f"{section} ({len(names)}/3): {', '.join(names)}")
+        else:
+            print(f"{section} (0/3): empty")
