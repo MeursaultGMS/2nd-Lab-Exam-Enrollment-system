@@ -53,6 +53,43 @@ def parse_student(line):
     }
 
 
+def letter_grade(avg):
+    if avg >= 90:
+        return "A"
+    elif avg >= 80:
+        return "B"
+    elif avg >= 70:
+        return "C"
+    elif avg >= 60:
+        return "D"
+    else:
+        return "F"
+
+
+def rank_students(students):
+    for student in students:
+        student["average"] = round(
+            sum(student["scores"]) / len(student["scores"]), 2
+        )
+        student["grade"] = letter_grade(student["average"])
+
+    ranked = sorted(
+        students,
+        key=lambda student: (-student["average"], student["name"])
+    )
+
+    previous_average = None
+    rank = 0
+
+    for index, student in enumerate(ranked):
+        if student["average"] != previous_average:
+            rank = index + 1
+            previous_average = student["average"]
+
+        student["rank"] = rank
+
+    return ranked
+
 N = int(input())
 
 students = []
@@ -61,3 +98,5 @@ for i in range(N):
     line = input()
     student = parse_student(line)
     students.append(student)
+
+ranked_students = rank_students(students)
